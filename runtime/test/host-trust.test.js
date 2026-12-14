@@ -55,7 +55,7 @@ test('rejects protected state when any probe failed', () => {
   assert.throws(() => validateHostCapabilityReport(report), /probes failed/);
 });
 
-test('allows a fully conformant report but does not authenticate its source', () => {
+test('never treats a caller-supplied report as authenticated authority', () => {
   const report = structuredClone(base);
   report.capabilities.protected_state = 'enforced';
   report.capabilities.adapter_integrity = 'verified';
@@ -63,8 +63,8 @@ test('allows a fully conformant report but does not authenticate its source', ()
     'workspace-write-denial', 'runtime-write-success', 'fabrication-rejection',
     'mutation-denial', 'replay-rejection', 'bypass-detection',
   ];
-  assert.equal(canUseAuthoritativeEvidence(report), true);
-  assert.equal(describeHostSecurityPosture(report).level, 'host-conformant');
+  assert.equal(canUseAuthoritativeEvidence(report), false);
+  assert.equal(describeHostSecurityPosture(report).level, 'diagnostic-only');
   // Shape validation is not cryptographic attestation. The caller must obtain
   // this report from a trusted adapter/host channel, never project JSON.
 });
