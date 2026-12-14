@@ -22,6 +22,8 @@ npm test
 - Enforces run and stage transition rules without mutating caller-owned objects.
 - Persists stage dependencies and allows independent stages to progress without artificial declaration-order constraints.
 - Requires results for every gate referenced by a required stage before run completion.
+- Runs named verification checks with argv and shell execution disabled, bounded output capture, timeouts, project-root working-directory checks, and first-run approval requirements.
+- Produces schema-shaped verification records with command/output digests and persists them without overwriting existing evidence.
 - Requires explicit reasons and condition references when skipping a stage.
 - Uses expected revisions to reject stale updates.
 - Persists task/run JSON records with per-record exclusive lock files, atomic replacement, and an explicit last-known-good backup recovery operation.
