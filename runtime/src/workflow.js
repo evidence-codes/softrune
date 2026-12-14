@@ -34,7 +34,7 @@ function assertUnique(values, label) {
   if (new Set(values).size !== values.length) throw new ValidationError(`${label} must not contain duplicates`);
 }
 function assertTimestamp(value, label) {
-  if (typeof value !== 'string' || !/^\\d{4}-\\d{2}-\\d{2}T.*Z$/.test(value) || Number.isNaN(Date.parse(value))) {
+  if (typeof value !== 'string' || !value.endsWith('Z') || Number.isNaN(Date.parse(value))) {
     throw new ValidationError(`${label} must be a valid RFC 3339 UTC timestamp`);
   }
 }
@@ -46,7 +46,7 @@ export function validateWorkflow(workflow) {
   assertNonEmptyString(workflow.id, 'workflow.id');
   assertNonEmptyString(workflow.version, 'workflow.version');
   assertNonEmptyString(workflow.name, 'workflow.name');
-  if (!/^\\d+\\.\\d+\\.\\d+$/.test(workflow.version)) throw new ValidationError('workflow.version must be semantic versioning (major.minor.patch)');
+  if (!/^[0-9]+[.][0-9]+[.][0-9]+$/.test(workflow.version)) throw new ValidationError('workflow.version must be semantic versioning (major.minor.patch)');
   if (!workflow.applies_to || !Array.isArray(workflow.applies_to.project_types) || !Array.isArray(workflow.applies_to.change_types)) {
     throw new ValidationError('workflow.applies_to must define project_types and change_types arrays');
   }
