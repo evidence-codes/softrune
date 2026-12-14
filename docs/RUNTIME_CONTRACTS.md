@@ -24,7 +24,7 @@ This document defines the first runtime boundary. It deliberately does not choos
   manifest.json               # derived index; safe to rebuild from records
   runs/<run-id>.json          # one workflow-run record per invocation
   tasks/<task-id>.json        # one task record; single writer/owner
-  verification/<record-id>.json # runner-owned evidence, immutable
+  verification-checks.json      # trusted named check definitions\n  verification/<record-id>.json # runner-owned evidence, immutable
   approvals/<approval-id>.json  # scoped approval decision, immutable
   events/<event-id>.json      # append-only transition/event record
   evidence/                   # raw command output, ignored by default
@@ -82,7 +82,7 @@ The initial risk vocabulary is: `authentication`, `payments`, `personal_data`, `
 
 ## 7. Verification contract
 
-A check is selected by stable check ID from trusted project configuration, or explicitly approved before first execution. A workflow file or agent response cannot supply an arbitrary shell string and thereby authorize execution.
+A check is selected by stable check ID from trusted project configuration validated against [verification-config.schema.json](schemas/runtime/v0.1/verification-config.schema.json), or explicitly approved before first execution. The check is an executable plus an argument vector; shell interpretation is disabled by default. A workflow file or agent response cannot supply an arbitrary shell string and thereby authorize execution. Environment variables are inherited only through an explicit name allowlist; values are never copied into records. Working directories must remain within the project unless a separately approved operation allows otherwise.
 
 The runner captures:
 - check ID and configuration revision;
