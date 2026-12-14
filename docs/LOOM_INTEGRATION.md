@@ -154,3 +154,18 @@ When Loom is present, Softrune relies on Loom's scan for the preview path rather
 2. Should Loom's workflow accept a `--request <file>` (or an equivalent skill argument) so a run can start from Softrune's design request without an interview?
 3. Should Softrune bundle Loom, or keep it as an optional, separately installed tool? The proposal is separate and optional, matching Loom's independence.
 4. Mobile (Flutter or Expo) preview and capture: on Loom's roadmap, or out of scope?
+
+
+---
+
+## 8. Responsibility and contract clarification (2026-12-14)
+
+[ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) is normative.
+
+- **Softrune owns:** deciding whether design work is needed, product facts and requirements, UX acceptance criteria, workflow selection, implementation task planning, functional verification, and final delivery.
+- **Loom owns:** design direction, visual craft, design-system decisions, design documentation, capture validity, and visual/finish review.
+- **The coding agent owns execution:** implementing against the accepted Loom design contract under the task plan and acceptance criteria.
+
+When Loom is active, Softrune must not create a competing visual direction or duplicate Loom's design workflow. Softrune may verify functional behavior, accessibility requirements not covered by Loom, and integration with the wider product.
+
+The proposed .design/handoff.json in §4.5 remains a proposal requiring agreement from the Loom project. It is not a current interface or runtime dependency. Until accepted, use documented files and CLI/skill outputs in §4.4 and disclose parsing limits.
