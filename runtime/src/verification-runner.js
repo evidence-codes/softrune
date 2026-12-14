@@ -160,14 +160,21 @@ export async function runVerificationCheck({
     // Captured output is returned to the caller for redaction/presentation; never persisted here.
     stdout: stdoutCapture.toString('utf8'),
     stderr: stderrCapture.toString('utf8'),
+    stdout_bytes: stdoutBytes,
+    stderr_bytes: stderrBytes,
+    stdout_truncated: stdoutBytes > stdoutCapture.length,
+    stderr_truncated: stderrBytes > stderrCapture.length,
   };
 }
 
 export async function persistVerificationRecord(stateRoot, record) {
   if (typeof stateRoot !== 'string' || !stateRoot.trim()) throw new ValidationError('stateRoot must be a non-empty path');
   if (!record || typeof record !== 'object' || !record.id) throw new ValidationError('A verification record with an id is required');
-  const directory = resolve(stateRoot, 'verification');
-  await mkdir(directory, { recursive: true, mode: 0o700 });
+  const root = await realpath(resolve(stateRoot));
+  const requestedDirectory = resolve(root, 'verification');
+  await mkdir(requestedDirectory, { recursive: true, mode: 0o700 });
+  const directory = await realpath(requestedDirectory);
+  if (directory !== requestedDirectory) throw new ValidationError('Verification directory must not resolve through a symlink');
   const file = resolve(directory, `${record.id}.json`);
   if (dirname(file) !== directory) throw new ValidationError('Invalid verification record id');
   let handle;
