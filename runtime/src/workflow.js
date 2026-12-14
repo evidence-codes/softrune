@@ -17,7 +17,6 @@ const STAGE_TRANSITIONS = Object.freeze({
   skipped: new Set(),
   cancelled: new Set(),
 });
-const TERMINAL_RUN_STATES = new Set(['completed', 'cancelled']);
 const TIER_VALUES = new Set(['T0', 'T1', 'T2', 'T3']);
 const RISK_FLAGS = new Set([
   'authentication', 'payments', 'personal_data', 'health_data',
