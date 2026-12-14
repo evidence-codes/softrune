@@ -5,3 +5,4 @@ export { JsonRecordStore } from './record-store.js';
 export {
   SoftruneError, ValidationError, InvalidTransitionError, ConflictError, CorruptStateError,
 } from './errors.js';
+export { runVerificationCheck, persistVerificationRecord } from './verification-runner.js';
