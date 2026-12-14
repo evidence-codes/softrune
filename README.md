@@ -2,7 +2,7 @@
 
 **Engineering discipline, built into your AI coding agent.**
 
-> **Status: early runtime prototype, December 2026.** Softrune is not yet ready for general use. This repository contains its product specification, research, architecture, runtime contracts, and the first tested state-engine prototype. No agent adapter has been validated yet. "Softrune" is a working name; trademark and domain clearance are pending.
+> **Status: early runtime prototype, December 2026.** Softrune is not yet ready for general use. This repository contains its product specification, research, architecture, runtime contracts, and the first state-engine prototype with focused tests. No agent adapter has been validated yet. "Softrune" is a working name; trademark and domain clearance are pending.
 
 ## What it is
 
