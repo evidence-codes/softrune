@@ -112,7 +112,7 @@ Event coverage differs, so each adapter maps Softrune's three hook roles onto wh
 - User hooks fail open on Antigravity and on Cursor by default.
 - Cursor Cloud Agents run only command hooks from the project file.
 
-Softrune therefore treats hooks as a strong guard, not a guarantee. It still asks for approval in the conversation.
+Softrune therefore treats hooks as a strong guard, not a guarantee. It still asks for approval in the conversation. Hooks do not protect runtime-owned evidence from agent writes. See [HOST_TRUST_BOUNDARY.md](HOST_TRUST_BOUNDARY.md); project-local evidence remains diagnostic until a host adapter proves protected storage.
 
 ### D-5. The knowledge base is versioned separately from the runtime
 

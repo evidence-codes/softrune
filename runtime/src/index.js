@@ -9,3 +9,8 @@ export {
 export { runVerificationCheck, persistVerificationRecord } from './verification-runner.js';
 
 export { completeWorkflowRunWithEvidence } from './evidence-gates.js';
+
+export {
+  HOST_CAPABILITY_STATES, validateHostCapabilityReport,
+  canUseAuthoritativeEvidence, describeHostSecurityPosture,
+} from './host-trust.js';
