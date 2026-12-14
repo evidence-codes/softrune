@@ -48,6 +48,12 @@ test('requires earlier stages to be resolved before activation', () => {
   const run = advanceToActive();
   assert.throws(() => transitionStage(run, 'implement', 'active', { expectedRunRevision: 1, expectedStageRevision: 0 }), /unresolved dependencies/);
 });
+test('does not permit stage mutation before the run is active', () => {
+  const run = makeRun();
+  assert.throws(() => transitionStage(run, 'plan', 'active', {
+    expectedRunRevision: 0, expectedStageRevision: 0,
+  }), /run must be active/);
+});
 test('allows independent stages to activate out of declaration order', () => {
   const dag = structuredClone(workflow);
   dag.stages = [
