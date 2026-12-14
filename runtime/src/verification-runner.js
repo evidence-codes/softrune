@@ -170,7 +170,9 @@ export async function runVerificationCheck({
 export async function persistVerificationRecord(stateRoot, record) {
   if (typeof stateRoot !== 'string' || !stateRoot.trim()) throw new ValidationError('stateRoot must be a non-empty path');
   if (!record || typeof record !== 'object' || !record.id) throw new ValidationError('A verification record with an id is required');
-  const root = await realpath(resolve(stateRoot));
+  const requestedRoot = resolve(stateRoot);
+  await mkdir(requestedRoot, { recursive: true, mode: 0o700 });
+  const root = await realpath(requestedRoot);
   const requestedDirectory = resolve(root, 'verification');
   await mkdir(requestedDirectory, { recursive: true, mode: 0o700 });
   const directory = await realpath(requestedDirectory);
