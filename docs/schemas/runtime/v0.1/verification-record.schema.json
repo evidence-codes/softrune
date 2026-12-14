@@ -1,0 +1,213 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://softrune.dev/schemas/runtime/v0.1/verification-record.schema.json",
+  "title": "Softrune Runner-Owned Verification Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "run_id",
+    "task_id",
+    "check_id",
+    "check_revision",
+    "runner",
+    "command",
+    "working_directory",
+    "started_at",
+    "duration_ms",
+    "status",
+    "source_state",
+    "created_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "check_id": {
+      "type": "string"
+    },
+    "check_revision": {
+      "type": "string"
+    },
+    "runner": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "integrity"
+      ],
+      "properties": {
+        "name": {
+          "const": "softrune"
+        },
+        "version": {
+          "type": "string"
+        },
+        "integrity": {
+          "enum": [
+            "verified",
+            "unverified"
+          ]
+        }
+      }
+    },
+    "command": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "executable",
+        "args_redacted",
+        "digest"
+      ],
+      "properties": {
+        "executable": {
+          "type": "string"
+        },
+        "args_redacted": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "digest": {
+          "type": "string"
+        },
+        "shell_used": {
+          "type": "boolean"
+        }
+      }
+    },
+    "working_directory": {
+      "type": "string"
+    },
+    "started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "ended_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_ms": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "status": {
+      "enum": [
+        "passed",
+        "failed",
+        "timed_out",
+        "interrupted",
+        "not_run"
+      ]
+    },
+    "exit_code": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "termination_signal": {
+      "type": "string"
+    },
+    "timeout_ms": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "source_state": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "digest"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "git-commit",
+            "workspace-digest"
+          ]
+        },
+        "commit": {
+          "type": "string"
+        },
+        "digest": {
+          "type": "string"
+        },
+        "algorithm": {
+          "type": "string"
+        }
+      }
+    },
+    "stdout": {
+      "$ref": "#/$defs/outputRef"
+    },
+    "stderr": {
+      "$ref": "#/$defs/outputRef"
+    },
+    "redaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "applied",
+        "ruleset_version"
+      ],
+      "properties": {
+        "applied": {
+          "type": "boolean"
+        },
+        "ruleset_version": {
+          "type": "string"
+        },
+        "redaction_count": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "outputRef": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "sha256",
+        "storage"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string"
+        },
+        "storage": {
+          "enum": [
+            "inline-summary",
+            "local-file",
+            "omitted"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}
