@@ -47,7 +47,7 @@ test('rejects a caller-supplied pass status instead of an evidence ID', async t 
 
 test('rejects missing and unknown gate evidence', async t => {
   const f = await fixture(t);
-  await assert.rejects(() => complete(f, { evidenceByGate: {} }), InvalidTransitionError);
+  await assert.rejects(() => complete(f, { evidenceByGate: {} }), /Missing persisted evidence/);
   await assert.rejects(() => complete(f, { evidenceByGate: { other: 'evidence-0001' } }), ValidationError);
 });
 
