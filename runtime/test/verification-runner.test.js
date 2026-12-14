@@ -119,6 +119,7 @@ test('persists evidence once and rejects overwriting an existing record', async 
   const saved = JSON.parse(await readFile(path, 'utf8'));
   assert.equal(saved.id, result.record.id);
   await assert.rejects(() => persistVerificationRecord(stateRoot, result.record), /already exists/);
+  assert.equal(JSON.parse(await readFile(path, 'utf8')).id, result.record.id);
 });
 
 test('rejects invalid check definitions', async t => {
