@@ -21,7 +21,8 @@ npm test
 - Creates v0.1 workflow-run records.
 - Enforces run and stage transition rules without mutating caller-owned objects.
 - Persists stage dependencies and allows independent stages to progress without artificial declaration-order constraints.
-- Completes ungated runs directly; required gates must be backed by persisted runner evidence matching the run, task, check ID, and source-state digest.
+- Completes ungated runs directly. Gated completion is now fail-closed until a host adapter provides protected runtime storage; project-local JSON evidence is diagnostic only.
+- Validates host capability reports and produces explicit diagnostic-only versus host-conformant posture disclosures. Report shape validation is not adapter authentication.
 - Runs named verification checks with argv and shell execution disabled, bounded output capture, timeouts, project-root working-directory checks, and first-run approval requirements.
 - Produces schema-shaped verification records with command/output digests and persists them without overwriting existing evidence.
 - Requires explicit reasons and condition references when skipping a stage.
@@ -38,6 +39,12 @@ npm test
 - No CLI, approval-record workflow, migrations, manifest rebuild, adapters, or host conformance tests are implemented yet.
 - Atomic rename and directory fsync guarantees vary by filesystem and operating system.
 
+
+## Host trust boundary
+
+See [HOST_TRUST_BOUNDARY.md](../docs/HOST_TRUST_BOUNDARY.md) for the threat model, trust zones, adapter bridge, capability states, hostile conformance probes, per-host initial posture, and release criteria.
+
+The runtime deliberately refuses authoritative gated completion in this prototype. A project-local evidence file can be modified by an agent with workspace write access. No host adapter currently proves protected state, so local records are diagnostic only. Do not override this by passing a project JSON capability report.
 
 ## Evidence-bound gate completion
 
