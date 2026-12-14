@@ -18,3 +18,10 @@ export class ConflictError extends SoftruneError {
 export class CorruptStateError extends SoftruneError {
   constructor(message, options) { super(message, 'CORRUPT_STATE', options); }
 }
+
+export class ApprovalRequiredError extends SoftruneError {
+  constructor(message) { super(message, 'APPROVAL_REQUIRED'); }
+}
+export class ExecutionError extends SoftruneError {
+  constructor(message, options) { super(message, 'EXECUTION_FAILED', options); }
+}
