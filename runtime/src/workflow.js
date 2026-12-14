@@ -129,7 +129,7 @@ export function transitionRun(run, nextStatus, { expectedRevision, now = new Dat
 export function transitionStage(run, stageId, nextStatus, { expectedRunRevision, expectedStageRevision, now = new Date(), reason, conditionRef } = {}) {
   assertRunRecord(run);
   assertExpectedRevision(run.revision, expectedRunRevision);
-  if (TERMINAL_RUN_STATES.has(run.status)) throw new InvalidTransitionError(`Cannot change stages in a ${run.status} run`);
+  if (run.status !== 'active') throw new InvalidTransitionError(`Cannot change stages while workflow run is ${run.status}; run must be active`);
   const index = run.stages.findIndex(stage => stage.stage_id === stageId);
   if (index < 0) throw new ValidationError(`Unknown stage: ${stageId}`);
   const current = run.stages[index];
