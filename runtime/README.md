@@ -46,8 +46,6 @@ See [HOST_TRUST_BOUNDARY.md](../docs/HOST_TRUST_BOUNDARY.md) for the threat mode
 
 The runtime deliberately refuses authoritative gated completion in this prototype. A project-local evidence file can be modified by an agent with workspace write access. No host adapter currently proves protected state, so local records are diagnostic only. Do not override this by passing a project JSON capability report.
 
-## Evidence-bound gate completion
+## Gated completion
 
-Use `completeWorkflowRunWithEvidence` for any run with required `gate_refs`. Each gate reference is the trusted verification check ID. Supply an `evidenceByGate` map from gate ID to a persisted record ID under `.softrune/verification/`. The runtime checks the record's runner identity, run ID, task ID, check ID, passing status, command digest, check revision, and exact source-state identity. Caller-supplied `{ gate_id, status: 'passed' }` values are rejected by the synchronous completion API.
-
-This is provenance validation, not tamper-proof storage. If the coding agent can modify `.softrune/verification/`, it can forge local JSON. Do not claim strong evidence integrity until the host adapter isolates this directory from agent writes or introduces a separate trusted runtime boundary.
+`completeWorkflowRunWithEvidence` currently fails closed. It remains an API seam for a future trusted host bridge; it does not accept project-local JSON records as authoritative. No host adapter has yet passed the protected-state conformance suite.
