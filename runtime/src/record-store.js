@@ -172,4 +172,5 @@ export class JsonRecordStore {
         await new Promise(resolvePromise => setTimeout(resolvePromise, this.#retryIntervalMs));
       }
     }
-  }}
+  }
+}
