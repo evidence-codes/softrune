@@ -116,3 +116,30 @@ For S1 incidents (see [`WORKFLOW_MODEL.md`](WORKFLOW_MODEL.md) §2.2), Softrune 
 1. Should the command guard ship enabled by default on every host, or only in guided mode? The proposal is enabled everywhere, because experts can pre-authorise.
 2. How to detect "production" reliably across stacks: by environment variable names, remote URLs, or branch-to-environment mapping in policy? The proposal is explicit mapping in `policy.yaml`, with heuristics as a fallback that always asks.
 3. Should Softrune ever recommend the host's classifier-gated auto modes to beginners? Published miss rates (17% on overeager actions) argue for caution; to be decided after evaluation.
+
+
+---
+
+## 10. Safety model amendments (2026-12-14)
+
+[ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) is normative where it conflicts with earlier proposals.
+
+### 10.1 Host permissions are the primary boundary
+
+Hooks and runtime checks are defense-in-depth, not a security boundary. They must never weaken the host sandbox, deny rules, approval policy, or permission mode. Softrune cannot grant capabilities the host has not granted.
+
+### 10.2 Fail-open behavior must be visible
+
+A missing/disabled hook, non-zero exit, timeout, invalid response, or unsupported event may mean the host continues without Softrune's check. Adapter reports distinguish host-enforced, runtime-enforced, advisory-only, and unavailable/unverified controls. Never describe an advisory or fail-open hook as a guaranteed block.
+
+Antigravity documentation explicitly says user/workspace hook execution failures are logged and ignored; a safety hook must return a valid deny decision with successful process exit, and execution failures still fail open. See [Antigravity hook behavior](https://antigravity.google/docs/hooks/).
+
+### 10.3 Verification commands are not arbitrary workflow authority
+
+The runtime executes only checks selected from trusted project configuration or explicitly approved by the user. Workflow definitions and agent-generated text cannot silently introduce arbitrary shell commands. Execution remains under existing host permissions and sandboxing.
+
+Runner-generated evidence is tied to task/run identity and source state. Agent-written records do not satisfy evidence gates. Redact command arguments/output before persistence; raw evidence remains local and ignored by default.
+
+### 10.4 Risk floors cannot be downgraded
+
+Complexity and risk are independent. Modes change explanation and autonomy cadence, not mandatory controls. Production operations, destructive migrations, credentials, payment flows, and personal-data access retain required approval/review controls even when the code change is small.
