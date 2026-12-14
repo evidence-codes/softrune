@@ -35,7 +35,7 @@ Softrune is **not** another coding agent, IDE, prompt library or hosted service.
 |---|---|
 | [PRODUCT_SPEC](docs/PRODUCT_SPEC.md) | Problem, users, principles, scope, journeys, experience modes, success measures |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | Layers, key decisions, domain model, state, adapters, gates, install and update, open decisions |
-| [RUNTIME_CONTRACTS](docs/RUNTIME_CONTRACTS.md) | Runtime responsibilities, record ownership, lifecycle/state transitions, verification, approvals, CLI and migration contracts |\n| [Runtime prototype](runtime/README.md) | Initial local state engine, record store, test instructions and known limitations |
+| [RUNTIME_CONTRACTS](docs/RUNTIME_CONTRACTS.md) | Runtime responsibilities, record ownership, lifecycle/state transitions, verification, approvals, CLI and migration contracts |\n| [HOST_TRUST_BOUNDARY](docs/HOST_TRUST_BOUNDARY.md) | Threat model, host trust zones, protected evidence requirements, adapter conformance and release criteria |\n| [Runtime prototype](runtime/README.md) | Initial local state engine, record store, test instructions and known limitations |
 | [KNOWLEDGE_ARCHITECTURE](docs/KNOWLEDGE_ARCHITECTURE.md) | Knowledge entry format, retrieval, versioning, contribution |
 | [WORKFLOW_MODEL](docs/WORKFLOW_MODEL.md) | Classification rubric, stages by tier, gates, branching, resumption, parallel work |
 | [AGENT_COMPATIBILITY](docs/AGENT_COMPATIBILITY.md) | Per-agent packaging, capability detection, fallbacks, conformance |
