@@ -1,0 +1,6 @@
+# Never commit private research inputs
+*archive*/
+*.jsonl
+.softrune/evidence/
+.DS_Store
+node_modules/
