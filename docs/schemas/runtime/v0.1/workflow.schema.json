@@ -195,10 +195,10 @@
         },
         "gate_refs": {
           "type": "array",
+          "uniqueItems": true,
           "items": {
             "type": "string"
-          },
-          "uniqueItems": true
+          }
         },
         "on_failure": {
           "enum": [

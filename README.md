@@ -2,7 +2,7 @@
 
 **Engineering discipline, built into your AI coding agent.**
 
-> **Status: research and architecture, December 2026.** Softrune is not yet usable software. This repository holds its product specification, its research and its proposed architecture, for review before implementation begins. Nothing here has been installed on or tested against any agent yet. "Softrune" is a working name; trademark and domain clearance are pending.
+> **Status: early runtime prototype, December 2026.** Softrune is not yet ready for general use. This repository contains its product specification, research, architecture, runtime contracts, and the first state-engine prototype with focused tests. No agent adapter has been validated yet. "Softrune" is a working name; trademark and domain clearance are pending.
 
 ## What it is
 
@@ -35,7 +35,7 @@ Softrune is **not** another coding agent, IDE, prompt library or hosted service.
 |---|---|
 | [PRODUCT_SPEC](docs/PRODUCT_SPEC.md) | Problem, users, principles, scope, journeys, experience modes, success measures |
 | [ARCHITECTURE](docs/ARCHITECTURE.md) | Layers, key decisions, domain model, state, adapters, gates, install and update, open decisions |
-| [RUNTIME_CONTRACTS](docs/RUNTIME_CONTRACTS.md) | Runtime responsibilities, record ownership, lifecycle/state transitions, verification, approvals, CLI and migration contracts |
+| [RUNTIME_CONTRACTS](docs/RUNTIME_CONTRACTS.md) | Runtime responsibilities, record ownership, lifecycle/state transitions, verification, approvals, CLI and migration contracts |\n| [Runtime prototype](runtime/README.md) | Initial local state engine, record store, test instructions and known limitations |
 | [KNOWLEDGE_ARCHITECTURE](docs/KNOWLEDGE_ARCHITECTURE.md) | Knowledge entry format, retrieval, versioning, contribution |
 | [WORKFLOW_MODEL](docs/WORKFLOW_MODEL.md) | Classification rubric, stages by tier, gates, branching, resumption, parallel work |
 | [AGENT_COMPATIBILITY](docs/AGENT_COMPATIBILITY.md) | Per-agent packaging, capability detection, fallbacks, conformance |
