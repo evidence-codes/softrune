@@ -187,6 +187,35 @@ function assertRunRecord(run) {
   if (!RUN_TRANSITIONS[run.status]) throw new ValidationError(`Unknown run status: ${run.status}`);
   if (!Number.isSafeInteger(run.revision) || run.revision < 0) throw new ValidationError('run.revision must be a non-negative safe integer');
   if (!Array.isArray(run.stages)) throw new ValidationError('run.stages must be an array');
+  const byId = new Map();
+  for (const stage of run.stages) {
+    if (!stage || typeof stage !== 'object' || Array.isArray(stage)) throw new ValidationError('Every run stage must be an object');
+    assertNonEmptyString(stage.stage_id, 'run stage.stage_id');
+    if (byId.has(stage.stage_id)) throw new ValidationError(`Duplicate run stage id: ${stage.stage_id}`);
+    if (!STAGE_TRANSITIONS[stage.status]) throw new ValidationError(`Unknown stage status: ${stage.status}`);
+    if (!Number.isSafeInteger(stage.revision) || stage.revision < 0) throw new ValidationError(`Stage ${stage.stage_id} revision must be a non-negative safe integer`);
+    if (typeof stage.required !== 'boolean') throw new ValidationError(`Stage ${stage.stage_id} required must be boolean`);
+    if (!Array.isArray(stage.depends_on) || !Array.isArray(stage.gate_refs ?? [])) throw new ValidationError(`Stage ${stage.stage_id} dependencies and gate_refs must be arrays`);
+    assertUnique(stage.depends_on, `Stage ${stage.stage_id} dependencies`);
+    assertUnique(stage.gate_refs ?? [], `Stage ${stage.stage_id} gate_refs`);
+    byId.set(stage.stage_id, stage);
+  }
+  for (const stage of run.stages) {
+    for (const dependency of stage.depends_on) {
+      if (!byId.has(dependency) || dependency === stage.stage_id) throw new ValidationError(`Stage ${stage.stage_id} has an invalid dependency: ${dependency}`);
+    }
+  }
+  const visiting = new Set();
+  const visited = new Set();
+  function visitStage(id) {
+    if (visiting.has(id)) throw new ValidationError(`Persisted run contains a dependency cycle at stage ${id}`);
+    if (visited.has(id)) return;
+    visiting.add(id);
+    for (const dependency of byId.get(id).depends_on) visitStage(dependency);
+    visiting.delete(id);
+    visited.add(id);
+  }
+  for (const id of byId.keys()) visitStage(id);
   assertTimestamp(run.created_at, 'run.created_at');
   assertTimestamp(run.updated_at, 'run.updated_at');
 }
