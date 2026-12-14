@@ -1,0 +1,98 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://softrune.dev/schemas/runtime/v0.1/approval-record.schema.json",
+  "title": "Softrune Scoped Approval Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "action",
+    "target",
+    "parameter_digest",
+    "risk",
+    "decision",
+    "requested_at",
+    "decided_at",
+    "decided_by",
+    "expires_at"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "run_id": {
+      "type": "string"
+    },
+    "task_id": {
+      "type": "string"
+    },
+    "action": {
+      "type": "string",
+      "minLength": 1
+    },
+    "target": {
+      "type": "string",
+      "minLength": 1
+    },
+    "parameter_digest": {
+      "type": "string",
+      "minLength": 16
+    },
+    "risk": {
+      "enum": [
+        "low",
+        "moderate",
+        "high",
+        "unknown"
+      ]
+    },
+    "decision": {
+      "enum": [
+        "approved",
+        "denied",
+        "expired"
+      ]
+    },
+    "requested_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decided_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "decided_by": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "human"
+          ]
+        },
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "scope_note": {
+      "type": "string"
+    },
+    "host_permission_reference": {
+      "type": "string"
+    }
+  }
+}
