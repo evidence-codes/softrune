@@ -70,4 +70,4 @@ See [CONTRIBUTING.md](CONTRIBUTING.md). Security reports: [SECURITY.md](SECURITY
 
 ## Licence
 
-MIT © 2026 Evidence Codes.
+MIT © 2026 Evidence Adejuwon.
