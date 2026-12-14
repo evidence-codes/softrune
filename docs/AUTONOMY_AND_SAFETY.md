@@ -80,13 +80,13 @@ deploy:
 
 ## 6. Data and privacy
 
-- **Local first.** Softrune has no server. Project state stays in the repository. Nothing is uploaded by Softrune itself; the host agent's own data handling is governed by the host.
+- **Local first.** Softrune has no hosted service. Human-readable project artifacts stay in the repository. Runtime-owned evidence and approval authority must live outside agent-writable workspace state when a host can enforce that separation. Until then, local records are diagnostic only. Nothing is uploaded by Softrune itself; the host agent's own data handling is governed by the host.
 - **No telemetry.** Evaluation uses opt-in local logs only.
 - **Secrets.**
   - Never written to `docs/`, `tasks.md`, `state.json`, verification records or delivery summaries.
   - Verification records store command summaries, with values matching common secret patterns redacted.
   - When a user pastes something that looks like a credential, Softrune suggests moving it to an environment variable or secret store and does not repeat it back. This answers pattern P17.
-- **Evidence storage.** Large outputs in `.softrune/evidence/` are git-ignored by default, because logs often contain tokens and personal data. Summaries are committed.
+- **Evidence storage.** Large outputs in `.softrune/evidence/` are git-ignored by default, because logs often contain tokens and personal data. Summaries and references may be committed, but project-local evidence files are not tamper-resistant and cannot satisfy authoritative gates. See [HOST_TRUST_BOUNDARY.md](HOST_TRUST_BOUNDARY.md).
 - **Research hygiene.** Web research uses generic queries and never includes the user's code, customer names or private data.
 
 ## 7. Production safety specifics
