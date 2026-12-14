@@ -79,6 +79,8 @@ Skill names are prefixed `softrune-` so they don't collide with other skills, su
 
 ## 4. Capability detection
 
+Hook heartbeats and adapter manifests are capability observations, not proof of protected evidence storage. Each adapter must report the independent security capabilities defined in [HOST_TRUST_BOUNDARY.md](HOST_TRUST_BOUNDARY.md). Until protected state is demonstrated by hostile conformance probes and an authenticated host bridge, evidence remains diagnostic only.
+
 On first run in a project, the orchestrator records a host profile in `.softrune/state.json`:
 
 | Capability | How it is detected |
