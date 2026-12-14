@@ -58,7 +58,9 @@ export function validateWorkflow(workflow) {
     if (byId.has(stage.id)) throw new ValidationError(`Duplicate stage id: ${stage.id}`);
     if (typeof stage.required !== 'boolean') throw new ValidationError(`stage ${stage.id}.required must be boolean`);
     if (!Array.isArray(stage.depends_on) || !Array.isArray(stage.steps)) throw new ValidationError(`stage ${stage.id} must define depends_on and steps arrays`);
+    if (stage.gate_refs !== undefined && !Array.isArray(stage.gate_refs)) throw new ValidationError(`stage ${stage.id}.gate_refs must be an array`);
     assertUnique(stage.depends_on, `stage ${stage.id}.depends_on`);
+    assertUnique(stage.gate_refs ?? [], `stage ${stage.id}.gate_refs`);
     for (const step of stage.steps) {
       assertNonEmptyString(step.id, `stage ${stage.id} step.id`);
       assertNonEmptyString(step.description, `stage ${stage.id} step.description`);
@@ -103,7 +105,7 @@ export function createWorkflowRun({ workflow, id, sourceState, complexityTier, r
     status: 'proposed', created_at: timestamp, updated_at: timestamp,
     source_state: structuredClone(sourceState), complexity_tier: complexityTier,
     risk_flags: [...riskFlags],
-    stages: workflow.stages.map(stage => ({ stage_id: stage.id, status: 'pending', revision: 0 })),
+    stages: workflow.stages.map(stage => ({ stage_id: stage.id, status: 'pending', required: stage.required, depends_on: [...stage.depends_on], gate_refs: [...(stage.gate_refs ?? [])], revision: 0 })),
     revision: 0,
   };
 }
@@ -133,11 +135,13 @@ export function transitionStage(run, stageId, nextStatus, { expectedRunRevision,
   const current = run.stages[index];
   assertExpectedRevision(current.revision, expectedStageRevision, 'stage revision');
   if (!STAGE_TRANSITIONS[current.status]?.has(nextStatus)) throw new InvalidTransitionError(`Cannot transition stage ${stageId} from ${current.status} to ${nextStatus}`);
-  // v0.1 runtime treats persisted stages as an ordered sequence. Parallel/DAG stage
-  // execution needs dependency references in the run record and is intentionally deferred.
-  if (nextStatus === 'active') {
-    const unresolved = run.stages.slice(0, index).filter(stage => stage.status !== 'completed' && stage.status !== 'skipped');
-    if (unresolved.length) throw new InvalidTransitionError(`Stage ${stageId} cannot start before earlier stages are completed or skipped`);
+  if (nextStatus === 'active' || nextStatus === 'skipped') {
+    const byId = new Map(run.stages.map(stage => [stage.stage_id, stage]));
+    const unresolved = (current.depends_on ?? []).filter(dependency => {
+      const prerequisite = byId.get(dependency);
+      return !prerequisite || !['completed', 'skipped'].includes(prerequisite.status);
+    });
+    if (unresolved.length) throw new InvalidTransitionError(`Stage ${stageId} has unresolved dependencies: ${unresolved.join(', ')}`);
   }
   if (nextStatus === 'skipped') {
     assertNonEmptyString(reason, 'A skipped stage requires a reason');
@@ -160,10 +164,20 @@ export function completeWorkflowRun(run, { expectedRevision, requiredGateResults
   assertRunRecord(run);
   assertExpectedRevision(run.revision, expectedRevision);
   if (run.status !== 'active') throw new InvalidTransitionError('Only an active workflow run can be completed');
-  const unfinished = run.stages.filter(stage => stage.status !== 'completed' && stage.status !== 'skipped');
-  if (unfinished.length) throw new InvalidTransitionError(`Cannot complete run; unfinished stages: ${unfinished.map(stage => stage.stage_id).join(', ')}`);
-  const unsatisfied = requiredGateResults.filter(gate => gate.status !== 'passed');
-  if (unsatisfied.length) throw new InvalidTransitionError(`Cannot complete run; required gates not passed: ${unsatisfied.map(gate => gate.gate_id).join(', ')}`);
+  const unfinished = run.stages.filter(stage => stage.required !== false && stage.status !== 'completed' && stage.status !== 'skipped');
+  if (unfinished.length) throw new InvalidTransitionError(`Cannot complete run; unfinished required stages: ${unfinished.map(stage => stage.stage_id).join(', ')}`);
+  if (!Array.isArray(requiredGateResults)) throw new ValidationError('requiredGateResults must be an array');
+  const requiredGateIds = [...new Set(run.stages.filter(stage => stage.required !== false).flatMap(stage => stage.gate_refs ?? []))];
+  const resultsById = new Map();
+  for (const gate of requiredGateResults) {
+    assertNonEmptyString(gate?.gate_id, 'gate result gate_id');
+    if (resultsById.has(gate.gate_id)) throw new ValidationError(`Duplicate gate result: ${gate.gate_id}`);
+    resultsById.set(gate.gate_id, gate);
+  }
+  const missing = requiredGateIds.filter(id => !resultsById.has(id));
+  if (missing.length) throw new InvalidTransitionError(`Cannot complete run; required gates have no result: ${missing.join(', ')}`);
+  const unsatisfied = requiredGateIds.filter(id => resultsById.get(id).status !== 'passed');
+  if (unsatisfied.length) throw new InvalidTransitionError(`Cannot complete run; required gates not passed: ${unsatisfied.join(', ')}`);
   return transitionRun(run, 'completed', { expectedRevision, now });
 }
 
