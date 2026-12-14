@@ -34,5 +34,5 @@ npm test
 - The state engine permits independent stages to progress, but it does not yet schedule workers or coordinate parallel task execution.
 - A process crash while holding a lock can leave a lock file behind. The store fails safely rather than deleting a lock it cannot prove is stale; manual recovery is currently required. Lock release checks an ownership token, but this is not a distributed lock service.
 - The record store validates record identity and revision, not every record type against the published JSON Schemas.
-- No CLI, verification command runner, approvals, migrations, manifest rebuild, adapters, or host conformance tests are implemented yet.
+- No CLI, approval-record workflow, migrations, manifest rebuild, adapters, or host conformance tests are implemented yet. The verification runner currently relies on its caller to load trusted configuration and obtain approval; it is not a sandbox or security boundary.
 - Atomic rename and directory fsync guarantees vary by filesystem and operating system.
