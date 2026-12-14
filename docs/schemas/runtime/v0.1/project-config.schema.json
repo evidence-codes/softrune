@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://softrune.dev/schemas/runtime/v0.1/project-config.schema.json",
+  "$id": "urn:softrune:schema:runtime:v0.1:project-config",
   "title": "Softrune Project Configuration",
   "type": "object",
   "additionalProperties": false,
