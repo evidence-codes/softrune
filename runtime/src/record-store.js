@@ -117,7 +117,7 @@ export class JsonRecordStore {
     let handle;
     try {
       handle = await open(temporary, 'wx', 0o600);
-      await handle.writeFile(`${JSON.stringify(value, null, 2)}\\n`, 'utf8');
+      await handle.writeFile(JSON.stringify(value, null, 2) + String.fromCharCode(10), 'utf8');
       await handle.sync();
       await handle.close();
       handle = undefined;
