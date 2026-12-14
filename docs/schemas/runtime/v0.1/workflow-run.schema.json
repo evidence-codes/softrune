@@ -128,7 +128,8 @@
               "skipped",
               "completed",
               "blocked",
-              "failed"
+              "failed",
+              "cancelled"
             ]
           },
           "reason": {
