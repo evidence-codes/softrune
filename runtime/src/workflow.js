@@ -158,25 +158,20 @@ export function transitionStage(run, stageId, nextStatus, { expectedRunRevision,
   return updated;
 }
 
-/** Complete a run only after every stage is resolved and every supplied required gate passed. */
+/** Complete runs without required gates. Gated runs must use the async evidence-bound API. */
 export function completeWorkflowRun(run, { expectedRevision, requiredGateResults = [], now = new Date() } = {}) {
   assertRunRecord(run);
   assertExpectedRevision(run.revision, expectedRevision);
   if (run.status !== 'active') throw new InvalidTransitionError('Only an active workflow run can be completed');
   const unfinished = run.stages.filter(stage => stage.required !== false && stage.status !== 'completed' && stage.status !== 'skipped');
   if (unfinished.length) throw new InvalidTransitionError(`Cannot complete run; unfinished required stages: ${unfinished.map(stage => stage.stage_id).join(', ')}`);
-  if (!Array.isArray(requiredGateResults)) throw new ValidationError('requiredGateResults must be an array');
-  const requiredGateIds = [...new Set(run.stages.filter(stage => stage.required !== false).flatMap(stage => stage.gate_refs ?? []))];
-  const resultsById = new Map();
-  for (const gate of requiredGateResults) {
-    assertNonEmptyString(gate?.gate_id, 'gate result gate_id');
-    if (resultsById.has(gate.gate_id)) throw new ValidationError(`Duplicate gate result: ${gate.gate_id}`);
-    resultsById.set(gate.gate_id, gate);
+  if (!Array.isArray(requiredGateResults) || requiredGateResults.length > 0) {
+    throw new ValidationError('Caller-supplied gate results are not authoritative; use completeWorkflowRunWithEvidence');
   }
-  const missing = requiredGateIds.filter(id => !resultsById.has(id));
-  if (missing.length) throw new InvalidTransitionError(`Cannot complete run; required gates have no result: ${missing.join(', ')}`);
-  const unsatisfied = requiredGateIds.filter(id => resultsById.get(id).status !== 'passed');
-  if (unsatisfied.length) throw new InvalidTransitionError(`Cannot complete run; required gates not passed: ${unsatisfied.join(', ')}`);
+  const requiredGateIds = [...new Set(run.stages.filter(stage => stage.required !== false).flatMap(stage => stage.gate_refs ?? []))];
+  if (requiredGateIds.length) {
+    throw new InvalidTransitionError('Required gates must be satisfied by persisted runner evidence; use completeWorkflowRunWithEvidence');
+  }
   return transitionRun(run, 'completed', { expectedRevision, now });
 }
 
