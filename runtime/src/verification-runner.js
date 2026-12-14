@@ -178,8 +178,10 @@ export async function persistVerificationRecord(stateRoot, record) {
   const file = resolve(directory, `${record.id}.json`);
   if (dirname(file) !== directory) throw new ValidationError('Invalid verification record id');
   let handle;
+  let ownsFile = false;
   try {
     handle = await open(file, 'wx', 0o600);
+    ownsFile = true;
     await handle.writeFile(JSON.stringify(record, null, 2) + String.fromCharCode(10), 'utf8');
     await handle.sync();
     await handle.close();
@@ -187,7 +189,7 @@ export async function persistVerificationRecord(stateRoot, record) {
     return file;
   } catch (error) {
     if (handle) await handle.close().catch(() => {});
-    await rm(file, { force: true }).catch(() => {});
+    if (ownsFile) await rm(file, { force: true }).catch(() => {});
     if (error.code === 'EEXIST') throw new ValidationError(`Verification record already exists: ${record.id}`);
     throw error;
   }
