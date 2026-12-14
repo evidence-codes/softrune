@@ -139,16 +139,37 @@ export class JsonRecordStore {
     const lockPath = `${recordPath}.lock`;
     const deadline = Date.now() + this.#lockTimeoutMs;
     while (true) {
+      let handle;
+      let ownsLock = false;
+      const token = randomUUID();
       try {
-        const handle = await open(lockPath, 'wx', 0o600);
-        await handle.writeFile(JSON.stringify({ pid: process.pid, acquired_at: new Date().toISOString() }));
+        handle = await open(lockPath, 'wx', 0o600);
+        ownsLock = true;
+        await handle.writeFile(JSON.stringify({
+          token,
+          pid: process.pid,
+          acquired_at: new Date().toISOString(),
+        }));
         await handle.sync();
-        return { release: async () => { await handle.close(); await rm(lockPath, { force: true }); } };
+        return {
+          release: async () => {
+            await handle.close();
+            // Never unlink a lock whose ownership token no longer matches.
+            let current;
+            try { current = JSON.parse(await readFile(lockPath, 'utf8')); }
+            catch (error) {
+              if (error.code === 'ENOENT') return;
+              throw error;
+            }
+            if (current.token === token) await rm(lockPath, { force: true });
+          },
+        };
       } catch (error) {
+        if (handle) await handle.close().catch(() => {});
+        if (ownsLock) await rm(lockPath, { force: true }).catch(() => {});
         if (error.code !== 'EEXIST') throw error;
         if (Date.now() >= deadline) throw new ConflictError(`Timed out waiting for record lock: ${recordPath}`);
         await new Promise(resolvePromise => setTimeout(resolvePromise, this.#retryIntervalMs));
       }
     }
-  }
-}
+  }}
