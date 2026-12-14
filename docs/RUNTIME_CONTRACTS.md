@@ -156,7 +156,7 @@ Command names are proposed. Exact flags, output format, and exit codes are imple
 ## 12. Open implementation decisions
 
 These are intentionally not frozen by this contract:
-- runtime language and distribution format;
+- production runtime language/distribution remain open. The first prototype uses Node.js 22+ ESM with no dependencies and the built-in test runner, matching the repository's existing tooling direction; this is a reversible prototype choice, not a permanent language commitment.
 - whether the initial persistence layer is filesystem-only or SQLite-backed;
 - exact ID generator;
 - process supervision and output redaction implementation;
