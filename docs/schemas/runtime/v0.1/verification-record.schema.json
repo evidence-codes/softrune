@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://softrune.dev/schemas/runtime/v0.1/verification-record.schema.json",
+  "$id": "urn:softrune:schema:runtime:v0.1:verification-record",
   "title": "Softrune Runner-Owned Verification Record",
   "type": "object",
   "additionalProperties": false,
