@@ -282,7 +282,7 @@ Releases follow semantic versioning: the runtime package and the knowledge base 
 ### 12.2 Unresolved decisions
 
 1. **Orchestrator form.** A single orchestrator skill (simple, but host-dependent reliability) or a small CLI (`softrune next`) that computes the next step from the state, which every host can call. The proposal is to start with the skill only and add the CLI if the evaluation shows the skill drifts.
-2. **Build tooling language.** Node, like Loom and Agent Archaeology, with no dependencies, or something else. The proposal is Node ≥ 22 with zero dependencies, for consistency across the owner's tools.
+2. **Build tooling language.** The first runtime prototype uses Node ≥ 22 ESM with zero dependencies and Node's built-in test runner, consistent with Loom and Agent Archaeology. This is a prototype decision only; the production language/distribution choice remains open pending runtime and adapter evaluation.
 3. **Classifier.** Rubric-only, applied by the agent with explicit scoring, or rubric plus a deterministic pre-scan of the repository (size, stack, presence of auth or payments code). The proposal is rubric plus pre-scan, and the scores are shown to the user.
 4. **Where artifacts live.** `docs/` for requirements and architecture can collide with existing project docs. Options are `docs/` with collision detection, or a `docs/softrune/` subfolder. Unresolved.
 5. **Committing `.softrune/`.** The default is to commit. Teams may object to agent state in history. Needs user research.
