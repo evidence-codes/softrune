@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://softrune.dev/schemas/runtime/v0.1/event-record.schema.json",
+  "title": "Softrune Runtime Event",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "id",
+    "type",
+    "occurred_at",
+    "actor",
+    "entity",
+    "payload"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "type": {
+      "enum": [
+        "run.created",
+        "run.transitioned",
+        "stage.transitioned",
+        "task.claimed",
+        "task.updated",
+        "task.reconciled",
+        "verification.recorded",
+        "approval.requested",
+        "approval.decided",
+        "policy.changed",
+        "migration.applied",
+        "integration.detected"
+      ]
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "actor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "runtime",
+            "agent",
+            "human",
+            "host"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "host": {
+          "type": "string"
+        }
+      }
+    },
+    "entity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "id"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "project",
+            "run",
+            "stage",
+            "task",
+            "verification",
+            "approval",
+            "policy",
+            "integration"
+          ]
+        },
+        "id": {
+          "type": "string"
+        }
+      }
+    },
+    "previous_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "resulting_revision": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "payload": {
+      "type": "object"
+    }
+  }
+}
