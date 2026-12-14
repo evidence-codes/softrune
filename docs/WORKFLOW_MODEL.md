@@ -219,3 +219,34 @@ The initial workflows are listed below. Each will be defined in `workflows/<id>/
 | `code-review` | Reviewing existing changes | 10 |
 | `release` | Preparing a release | Release readiness, approval, deploy guide |
 | `change-request` | Mid-build requirement changes | §5 |
+
+
+---
+
+## 10. Runtime semantics amendments (2026-12-14)
+
+[ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) is normative where it conflicts with earlier proposals.
+
+### 10.1 Complexity and risk are independent
+
+The score and tier in §2 select workflow depth only. Risk flags establish mandatory safeguard floors, not merely a one-tier increase. A small production database change can remain low complexity while requiring production approval, rollback/mitigation planning, and post-change verification. Tier overrides may increase process but never remove risk controls.
+
+Represent at least complexity tier, risk flags, derived required controls, and any user override with its reason.
+
+### 10.2 Declarative workflow and transitions
+
+Definitions declare schema version, applicability, stages, dependencies, conditions, required inputs/outputs, gates, and failure/recovery paths. The agent reasons and proposes transitions; the local runtime validates the definition and legal transitions. Until that runtime exists, workflow execution remains agent-directed and must be described honestly.
+
+A skipped stage requires a recorded reason. Re-entry after changes must consider the latest relevant requirement/change record, not timestamps alone.
+
+### 10.3 Runner-owned evidence
+
+A passing evidence gate requires a runtime-generated record tied to the task, workflow run, check definition, and source state. Agent-authored records do not satisfy evidence gates. Stale, interrupted, missing, timed-out, or non-zero results do not pass. Judgement and approval gates remain separate.
+
+### 10.4 Parallel work and reconciliation
+
+Each parallel task has a stable ID, one owner, explicit write set, base revision, and separate task record. Workers do not concurrently mutate shared global state. A coordinator reconciles task records and rejects stale/conflicting updates. Semantic conflicts pause for review.
+
+### 10.5 Interaction and artifact budget
+
+Ask only questions that can change scope, architecture, risk, cost, irreversible work, or acceptance. Make reversible assumptions explicit and proceed. Artifact generation must be proportional to complexity, risk, lifespan, and team size.
