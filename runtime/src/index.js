@@ -7,3 +7,5 @@ export {
   ApprovalRequiredError, ExecutionError,
 } from './errors.js';
 export { runVerificationCheck, persistVerificationRecord } from './verification-runner.js';
+
+export { completeWorkflowRunWithEvidence } from './evidence-gates.js';
