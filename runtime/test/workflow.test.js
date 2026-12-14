@@ -48,7 +48,19 @@ test('requires earlier stages to be resolved before activation', () => {
   const run = advanceToActive();
   assert.throws(() => transitionStage(run, 'implement', 'active', { expectedRunRevision: 1, expectedStageRevision: 0 }), /unresolved dependencies/);
 });
-test('allows independent stages to activate out of declaration order', () => {\n  const dag = structuredClone(workflow);\n  dag.stages = [\n    { id: 'ship', name: 'Ship', required: true, depends_on: ['build'], steps: [] },\n    { id: 'docs', name: 'Docs', required: true, depends_on: [], steps: [] },\n    { id: 'build', name: 'Build', required: true, depends_on: [], steps: [] },\n  ];\n  let run = transitionRun(createWorkflowRun({ workflow: dag, id: 'run-dag-0001', sourceState: { kind: 'workspace-digest', digest: 'sha256:dag' }, complexityTier: 'T1' }), 'active', { expectedRevision: 0 });\n  run = transitionStage(run, 'docs', 'active', { expectedRunRevision: run.revision, expectedStageRevision: 0 });\n  assert.equal(run.stages.find(stage => stage.stage_id === 'docs').status, 'active');\n  assert.throws(() => transitionStage(run, 'ship', 'active', { expectedRunRevision: run.revision, expectedStageRevision: 0 }), /unresolved dependencies/);\n});\ntest('skipped stages require a reason and condition reference', () => {
+test('allows independent stages to activate out of declaration order', () => {
+  const dag = structuredClone(workflow);
+  dag.stages = [
+    { id: 'ship', name: 'Ship', required: true, depends_on: ['build'], steps: [] },
+    { id: 'docs', name: 'Docs', required: true, depends_on: [], steps: [] },
+    { id: 'build', name: 'Build', required: true, depends_on: [], steps: [] },
+  ];
+  let run = transitionRun(createWorkflowRun({ workflow: dag, id: 'run-dag-0001', sourceState: { kind: 'workspace-digest', digest: 'sha256:dag' }, complexityTier: 'T1' }), 'active', { expectedRevision: 0 });
+  run = transitionStage(run, 'docs', 'active', { expectedRunRevision: run.revision, expectedStageRevision: 0 });
+  assert.equal(run.stages.find(stage => stage.stage_id === 'docs').status, 'active');
+  assert.throws(() => transitionStage(run, 'ship', 'active', { expectedRunRevision: run.revision, expectedStageRevision: 0 }), /unresolved dependencies/);
+});
+test('skipped stages require a reason and condition reference', () => {
   const run = advanceToActive();
   assert.throws(() => transitionStage(run, 'plan', 'skipped', { expectedRunRevision: 1, expectedStageRevision: 0 }), /requires a reason/);
   const skipped = transitionStage(run, 'plan', 'skipped', {
