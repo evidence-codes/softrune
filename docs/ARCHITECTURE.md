@@ -290,3 +290,21 @@ Releases follow semantic versioning: the runtime package and the knowledge base 
 7. **Size budget for `AGENTS.md`.** The 150-line soft budget is a proposal. The two 2026 studies of context files disagree on their benefit, so the budget needs its own evaluation.
 8. **Telemetry.** There is none, and none is planned. Evaluation uses opt-in local logs only. Revisit only with explicit consent design.
 9. **Naming.** "Softrune" needs trademark and domain clearance before any public package is published.
+
+
+---
+
+## Architecture review amendments (2026-12-14)
+
+[ARCHITECTURE_REVIEW.md](ARCHITECTURE_REVIEW.md) is normative where it conflicts with earlier proposals here.
+
+The five-layer brief is implemented through six cooperating parts: knowledge, declarative workflow definitions, agent execution, local runtime, agent adapters, and integrations. The local runtime is a small deterministic CLI/library, not a hosted service or daemon. It validates schemas/transitions, owns verification execution and records, manages scoped approvals, and handles migrations and artifact ownership.
+
+Normative corrections:
+1. Workflow definitions and an orchestrator skill guide agent execution; they are not deterministic enforcement until a runtime validates transitions.
+2. Complexity controls workflow depth. Risk independently establishes mandatory safeguard floors that cannot be downgraded by small scope, tier override, or Expert mode.
+3. Evidence gates require runtime-generated records tied to actual command execution, task/run identity, check definition, and source state. Agent-authored records do not pass.
+4. Concurrent work uses partitioned per-run and per-task records, not one shared mutable state file. A coordinator reconciles results.
+5. Shared skills do not imply host parity. Adapter support requires host/version-specific conformance tests.
+6. Host permissions remain primary; hooks/runtime checks are defense-in-depth and failure modes must be disclosed.
+7. Loom owns visual design craft and review; Softrune owns requirements, implementation planning, functional verification, and delivery. The proposed handoff JSON is not a dependency until Loom accepts it.
