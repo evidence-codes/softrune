@@ -82,20 +82,10 @@ test('completes a run only after stages and required gates pass', () => {
     const active = run.stages.find(item => item.stage_id === id);
     run = transitionStage(run, id, 'completed', { expectedRunRevision: run.revision, expectedStageRevision: active.revision });
   }
-  assert.throws(() => completeWorkflowRun(run, { expectedRevision: run.revision }), /required gates have no result/);
+  assert.throws(() => completeWorkflowRun(run, { expectedRevision: run.revision }), /persisted runner evidence/);
   assert.throws(() => completeWorkflowRun(run, {
-    expectedRevision: run.revision, requiredGateResults: [{ gate_id: 'tests', status: 'not_run' }],
-  }), /required gates not passed/);
-  assert.throws(() => completeWorkflowRun(run, {
-    expectedRevision: run.revision, requiredGateResults: [
-      { gate_id: 'tests', status: 'passed' }, { gate_id: 'tests', status: 'passed' },
-    ],
-  }), /Duplicate gate result/);
-  const completed = completeWorkflowRun(run, {
     expectedRevision: run.revision, requiredGateResults: [{ gate_id: 'tests', status: 'passed' }],
-    now: new Date('2026-12-14T10:00:00.000Z'),
-  });
-  assert.equal(completed.status, 'completed');
+  }), /not authoritative/);
 });
 test('completed stages are terminal', () => {
   let run = advanceToActive();
