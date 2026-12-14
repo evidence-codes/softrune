@@ -113,7 +113,9 @@
         "required": [
           "stage_id",
           "status",
-          "revision"
+          "revision",
+          "required",
+          "depends_on"
         ],
         "properties": {
           "stage_id": {
@@ -152,6 +154,23 @@
           "revision": {
             "type": "integer",
             "minimum": 0
+          },
+          "required": {
+            "type": "boolean"
+          },
+          "depends_on": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
+          },
+          "gate_refs": {
+            "type": "array",
+            "uniqueItems": true,
+            "items": {
+              "type": "string"
+            }
           }
         }
       }
