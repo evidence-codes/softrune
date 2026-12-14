@@ -19,7 +19,9 @@ npm test
 
 - Validates workflow structure, stage references, and dependency cycles.
 - Creates v0.1 workflow-run records.
-- Enforces run and stage transition rules without mutating caller-owned objects.\n- Persists stage dependencies and allows independent stages to progress without artificial declaration-order constraints.\n- Requires results for every gate referenced by a required stage before run completion.
+- Enforces run and stage transition rules without mutating caller-owned objects.
+- Persists stage dependencies and allows independent stages to progress without artificial declaration-order constraints.
+- Requires results for every gate referenced by a required stage before run completion.
 - Requires explicit reasons and condition references when skipping a stage.
 - Uses expected revisions to reject stale updates.
 - Persists task/run JSON records with per-record exclusive lock files, atomic replacement, and an explicit last-known-good backup recovery operation.
