@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://softrune.dev/schemas/runtime/v0.1/project-config.schema.json",
+  "title": "Softrune Project Configuration",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "project_id",
+    "softrune_version",
+    "created_at",
+    "profile",
+    "policy"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "0.1"
+    },
+    "project_id": {
+      "type": "string",
+      "minLength": 8
+    },
+    "softrune_version": {
+      "type": "string"
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "project_type",
+        "complexity_tier",
+        "experience_mode",
+        "host"
+      ],
+      "properties": {
+        "project_type": {
+          "type": "string"
+        },
+        "complexity_tier": {
+          "enum": [
+            "T0",
+            "T1",
+            "T2",
+            "T3"
+          ]
+        },
+        "risk_flags": {
+          "type": "array",
+          "uniqueItems": true,
+          "items": {
+            "enum": [
+              "authentication",
+              "payments",
+              "personal_data",
+              "health_data",
+              "production_infrastructure",
+              "production_data",
+              "destructive_migration",
+              "security_incident",
+              "external_side_effect",
+              "credentials"
+            ]
+          }
+        },
+        "experience_mode": {
+          "enum": [
+            "guided",
+            "balanced",
+            "expert"
+          ]
+        },
+        "host": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "agent"
+          ],
+          "properties": {
+            "agent": {
+              "enum": [
+                "claude-code",
+                "cursor",
+                "codex",
+                "antigravity"
+              ]
+            },
+            "version": {
+              "type": "string"
+            },
+            "adapter_version": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "policy": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "approval_mode",
+        "preauthorizations",
+        "never"
+      ],
+      "properties": {
+        "approval_mode": {
+          "enum": [
+            "guided",
+            "balanced",
+            "expert"
+          ]
+        },
+        "preauthorizations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "action",
+              "target_pattern",
+              "parameter_constraints"
+            ],
+            "properties": {
+              "action": {
+                "type": "string"
+              },
+              "target_pattern": {
+                "type": "string"
+              },
+              "parameter_constraints": {
+                "type": "object"
+              },
+              "expires_at": {
+                "type": "string",
+                "format": "date-time"
+              }
+            }
+          }
+        },
+        "never": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "integrations": {
+      "type": "object",
+      "additionalProperties": true
+    }
+  }
+}
