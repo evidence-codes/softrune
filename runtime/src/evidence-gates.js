@@ -37,8 +37,8 @@ export async function completeWorkflowRunWithEvidence({
   const suppliedGateIds = Object.keys(evidenceByGate);
   const missing = requiredGateIds.filter(id => !Object.hasOwn(evidenceByGate, id));
   const unexpected = suppliedGateIds.filter(id => !requiredGateIds.includes(id));
-  if (missing.length) throw new InvalidTransitionError(`Missing persisted evidence for required gates: ${missing.join(', ')}`);
   if (unexpected.length) throw new ValidationError(`Evidence supplied for unknown gates: ${unexpected.join(', ')}`);
+  if (missing.length) throw new InvalidTransitionError(`Missing persisted evidence for required gates: ${missing.join(', ')}`);
 
   const evidenceIds = Object.values(evidenceByGate);
   if (evidenceIds.some(id => typeof id !== 'string' || !SAFE_ID.test(id))) {
