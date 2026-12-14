@@ -120,31 +120,40 @@ export async function runVerificationCheck({
   });
 
   const endedAt = now();
+  const argsRedacted = redactArguments(check.args);
+  const stdoutDigest = stdoutHash.digest('hex');
+  const stderrDigest = stderrHash.digest('hex');
+  const commandDigest = createHash('sha256')
+    .update(JSON.stringify({ executable: check.executable, args: check.args }))
+    .digest('hex');
+  const endedTimestamp = endedAt.toISOString();
   const record = {
     schema_version: '0.1',
     id: randomUUID(),
-    check_id: check.id,
-    config_revision: configRevision,
-    executable: check.executable,
-    args: [...check.args],
-    working_directory: relative(root, cwd) || '.',
     run_id: runId,
     task_id: taskId,
-    source_state: structuredClone(sourceState),
+    check_id: check.id,
+    check_revision: String(configRevision),
+    runner: { name: 'softrune', version: '0.1.0', integrity: 'unverified' },
+    command: {
+      executable: check.executable,
+      args_redacted: argsRedacted,
+      digest: commandDigest,
+      shell_used: false,
+    },
+    working_directory: relative(root, cwd) || '.',
     started_at: startedAt.toISOString(),
-    ended_at: endedAt.toISOString(),
+    ended_at: endedTimestamp,
     duration_ms: Math.max(0, endedAt.getTime() - startedMs),
     status: result.status,
     exit_code: result.exit_code,
-    termination_signal: result.termination_signal,
-    stdout_digest: stdoutHash.digest('hex'),
-    stderr_digest: stderrHash.digest('hex'),
-    stdout_bytes: stdoutBytes,
-    stderr_bytes: stderrBytes,
-    stdout_truncated: stdoutBytes > stdoutCapture.length,
-    stderr_truncated: stderrBytes > stderrCapture.length,
-    runtime_version: process.version,
-    approval: check.requires_first_run_approval === false || !isFirstRun ? 'not_required' : 'approved',
+    termination_signal: result.termination_signal ?? undefined,
+    timeout_ms: check.timeout_ms,
+    source_state: structuredClone(sourceState),
+    stdout: { sha256: stdoutDigest, storage: 'omitted' },
+    stderr: { sha256: stderrDigest, storage: 'omitted' },
+    redaction: { applied: false, ruleset_version: '0.1' },
+    created_at: endedTimestamp,
   };
   return {
     record,
@@ -187,4 +196,23 @@ function validateCheck(check) {
   if (typeof check.enabled !== 'boolean') throw new ValidationError('check.enabled must be boolean');
   if (check.environment_allowlist !== undefined && (!Array.isArray(check.environment_allowlist) || check.environment_allowlist.some(name => typeof name !== 'string' || !/^[A-Z_][A-Z0-9_]*$/.test(name)))) throw new ValidationError('check.environment_allowlist contains an invalid variable name');
   if (check.risk_class !== undefined && !RISK_CLASSES.has(check.risk_class)) throw new ValidationError('check.risk_class is invalid');
+}
+
+function redactArguments(args) {
+  const secretFlag = /^(?:--?)(?:token|password|passwd|secret|api[-_]key|authorization|auth)$/i;
+  const assignment = /^(--?(?:token|password|passwd|secret|api[-_]key|authorization|auth)=).+/i;
+  const output = [];
+  let redactNext = false;
+  for (const arg of args) {
+    if (redactNext) {
+      output.push('[REDACTED]');
+      redactNext = false;
+      continue;
+    }
+    const match = arg.match(assignment);
+    if (match) { output.push(`${match[1]}[REDACTED]`); continue; }
+    output.push(arg);
+    if (secretFlag.test(arg)) redactNext = true;
+  }
+  return output;
 }
