@@ -1,0 +1,20 @@
+{
+  "name": "evidence-codes",
+  "owner": {
+    "name": "Evidence Codes"
+  },
+  "metadata": {
+    "description": "Engineering workflow plugins by Evidence Codes"
+  },
+  "plugins": [
+    {
+      "name": "softrune",
+      "source": {
+        "source": "github",
+        "repo": "evidence-codes/softrune"
+      },
+      "description": "Engineering discipline, built into your AI coding agent.",
+      "version": "0.2.0"
+    }
+  ]
+}
