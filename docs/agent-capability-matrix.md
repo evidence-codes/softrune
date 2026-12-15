@@ -8,7 +8,7 @@
 - ❌ **Unsupported:** official docs say it is absent, deprecated or removed.
 - ❓ **Needs investigation:** not found in official docs, or the docs are inconsistent.
 
-Nothing in this file has yet been tested by running Softrune on the host. "Confirmed" means *documented*, not *verified in practice*.
+Nothing in this file has yet been certified by running the complete Softrune workflow on a host. "Confirmed" means *documented*, not *verified in practice*. The initial Claude Code plugin package now exists, but its live-host conformance remains unverified.
 
 ## 0. Product state on 2026-12-14 (read first)
 
