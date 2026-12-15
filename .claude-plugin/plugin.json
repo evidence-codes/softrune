@@ -1,0 +1,15 @@
+{
+  "name": "softrune",
+  "version": "0.2.0",
+  "description": "Engineering workflows, verification discipline and delivery practices for Claude Code.",
+  "author": {
+    "name": "Evidence Codes"
+  },
+  "license": "MIT",
+  "keywords": [
+    "engineering",
+    "workflow",
+    "verification",
+    "software-development"
+  ]
+}
