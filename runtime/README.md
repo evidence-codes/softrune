@@ -13,7 +13,21 @@ From this directory:
 
 ```sh
 npm test
+npm run test:adapters
 ```
+
+## Project installer
+
+From a checkout of Softrune:
+
+```sh
+node runtime/bin/softrune.js init --agent claude-code
+node runtime/bin/softrune.js init --agent codex
+node runtime/bin/softrune.js init --agent cursor --hooks
+node runtime/bin/softrune.js init --agent antigravity --hooks
+```
+
+The installer copies the portable skill, adds a bounded section to `AGENTS.md`, and refuses to overwrite an existing skill or hook script. Cursor and Antigravity hooks are opt-in. Existing hook configuration is merged rather than replaced. The installer is local scaffolding only; it does not certify host enforcement or create protected evidence storage.
 
 ## Current capabilities
 
