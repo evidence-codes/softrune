@@ -2,7 +2,7 @@
 
 How Softrune's agent-independent core is packaged for Claude Code, Cursor, OpenAI Codex and Google Antigravity, and what changes on each host. The evidence for every capability is in [`agent-capability-matrix.md`](agent-capability-matrix.md). This document is about *design*, not proof.
 
-**Status:** proposed. No adapter has been built or tested. Every path below comes from the vendors' documentation, checked on 2026-12-14.
+**Status:** initial Claude Code plugin implementation added on 2026-12-15; live-host conformance is not yet verified. Cursor, Codex and Antigravity remain design targets. The capability mappings below are documentation-derived, not certification.
 
 ## 1. Principles
 
@@ -25,6 +25,8 @@ Skill names are prefixed `softrune-` so they don't collide with other skills, su
 ## 3. Host adapters
 
 ### 3.1 Claude Code
+
+**Implementation status:** initial plugin package exists in the repository. It includes a namespaced Agent Skill, SessionStart context, Bash PreToolUse review hook and read-only reviewer. These features are not a protected runtime boundary; no live Claude Code conformance report has been produced.
 
 | Concern | Mapping |
 |---|---|

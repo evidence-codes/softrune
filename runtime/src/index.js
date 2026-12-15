@@ -14,3 +14,5 @@ export {
   HOST_CAPABILITY_STATES, validateHostCapabilityReport,
   canUseAuthoritativeEvidence, describeHostSecurityPosture,
 } from './host-trust.js';
+
+export { installProject } from './installer.js';
