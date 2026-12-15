@@ -50,3 +50,16 @@ test('rejects unsupported agents', async t => {
   const root = await fixture(t);
   await assert.rejects(() => installProject({ projectRoot: root, agent: 'unknown' }), /Unsupported agent/);
 });
+
+test('merges Antigravity hook groups without replacing existing groups', async t => {
+  const root = await fixture(t);
+  const directory = join(root, '.agents');
+  await mkdir(directory, { recursive: true });
+  await writeFile(join(directory, 'hooks.json'), JSON.stringify({ 'team-policy': { enabled: true, SessionStart: [{ type: 'command', command: 'node team.mjs' }] } }));
+  const result = await installProject({ projectRoot: root, agent: 'antigravity', installHooks: true });
+  assert.equal(result.hooks, 'merged');
+  const config = JSON.parse(await readFile(join(directory, 'hooks.json'), 'utf8'));
+  assert.ok(config['team-policy'].SessionStart);
+  assert.ok(config['softrune-command-review'].PreToolUse);
+  assert.match(await readFile(join(directory, 'hooks/softrune-guard.mjs'), 'utf8'), /decision/);
+});
