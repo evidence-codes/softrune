@@ -35,8 +35,8 @@ npm test
 - The state engine permits independent stages to progress, but it does not yet schedule workers or coordinate parallel task execution.
 - A process crash while holding a lock can leave a lock file behind. The store fails safely rather than deleting a lock it cannot prove is stale; manual recovery is currently required. Lock release checks an ownership token, but this is not a distributed lock service.
 - The record store validates record identity and revision, not every record type against the published JSON Schemas.
-- Gated completion validates persisted evidence fields, but local project files are not tamper-proof against an agent with write access. A stronger guarantee requires host-level isolation of runtime-owned state or a separate privileged runtime boundary. The runner currently relies on its caller to load trusted configuration and obtain approval; it is not a sandbox or security boundary.
-- No CLI, approval-record workflow, migrations, manifest rebuild, adapters, or host conformance tests are implemented yet.
+- Gated completion validates persisted evidence fields, but local project files are not tamper-proof against an agent with write access. A stronger guarantee requires host-level isolation of runtime-owned state or a separate privileged runtime boundary. The runner currently relies on its caller to load trusted configuration and obtain approval; it is not a sandbox or security boundary. The Claude Code hook package is supplementary workflow guidance and does not change this trust model.
+- No CLI, approval-record workflow, migrations, manifest rebuild, or authenticated host bridge is implemented yet. The initial Claude Code plugin is present, but it is not a protected runtime adapter and has not passed live-host conformance.
 - Atomic rename and directory fsync guarantees vary by filesystem and operating system.
 
 
