@@ -6,7 +6,10 @@ on:
       - "hooks/**"
       - "skills/**"
       - "agents/**"
-      - "adapters/claude-code/**"
+      - "adapters/**"
+      - ".agents/**"
+      - ".cursor/**"
+      - "AGENTS.md"
       - ".claude-plugin/**"
       - ".github/workflows/claude-code-adapter-tests.yml"
   push:
