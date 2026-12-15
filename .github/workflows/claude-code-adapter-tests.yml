@@ -50,5 +50,8 @@ jobs:
           node --check hooks/session-start.mjs
           node --check .cursor/hooks/softrune-guard.mjs
           node --check .agents/hooks/softrune-guard.mjs
+      - name: Run runtime tests
+        working-directory: runtime
+        run: npm test
       - name: Run adapter tests
         run: node --test adapters/*/test/*.test.mjs
