@@ -4,6 +4,15 @@
   "private": true,
   "type": "module",
   "description": "Local deterministic workflow state engine for Softrune",
-  "engines": { "node": ">=22" },
-  "scripts": { "test": "node --test", "test:coverage": "node --test --experimental-test-coverage" }
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "test": "node --test",
+    "test:coverage": "node --test --experimental-test-coverage",
+    "test:adapters": "node --test ../adapters/*/test/*.test.mjs"
+  },
+  "bin": {
+    "softrune": "./bin/softrune.js"
+  }
 }
